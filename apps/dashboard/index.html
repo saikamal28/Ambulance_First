@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#C62828" />
+    <script>
+      (() => {
+        let theme = 'ops-navy';
+        try {
+          const savedTheme = localStorage.getItem('af_theme');
+          const allowedThemes = ['ops-navy', 'clear-light', 'graphite-dark', 'high-contrast'];
+          if (allowedThemes.includes(savedTheme)) {
+            theme = savedTheme;
+          } else if (localStorage.getItem('theme') === 'dark') {
+            theme = 'graphite-dark';
+          }
+        } catch {
+          // Use the default theme when browser storage is unavailable.
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle('dark', theme === 'graphite-dark');
+      })();
+    </script>
+    <title>Ambulance First - Customer Care & Quotation Hub</title>
+    <meta name="description" content="Real-time customer care dashboard with end-to-end call, verification, tariff quotation, customer decision tracking, and dispatch readiness for Ambulance First emergency transport." />
+    <meta property="og:title" content="Ambulance First - Customer Care & Quotation Hub" />
+    <meta property="og:description" content="Real-time customer care dashboard with end-to-end call, verification, tariff quotation, customer decision tracking, and dispatch readiness for Ambulance First emergency transport." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

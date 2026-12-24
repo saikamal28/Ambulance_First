@@ -1,0 +1,10 @@
+{
+  "name": "Ambulance First - Customer Care & Quotation Hub",
+  "description": "Real-time customer care dashboard with end-to-end call, verification, tariff quotation, customer decision tracking, and dispatch readiness for Ambulance First emergency transport.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "FRONTEND_ONLY_REACT_TYPESCRIPT",
+    "MOCK_DATA_REPOSITORY",
+    "LOCAL_DEMO_CHAT_ASSISTANT"
+  ]
+}

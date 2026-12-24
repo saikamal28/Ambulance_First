@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./admin/styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--app-bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  /* Accessible focus ring */
+  *:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.module-dot-intake { background-color: var(--module-intake); }
+.module-dot-quote { background-color: var(--module-quotes); }
+.module-dot-fleet { background-color: var(--module-fleet); }
+.module-dot-care { background-color: var(--module-care); }
+.module-dot-control { background-color: var(--module-control); }
+
+/* Tabular figures for all numeric counters and tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbars for dashboard and chat */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}

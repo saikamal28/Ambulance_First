@@ -1,0 +1,250 @@
+/* Design tokens for Ambulance First Customer Care Dashboard */
+:root {
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-900: #134e4a;
+
+  --color-navy-800: #1e293b;
+  --color-navy-900: #0f172a;
+  --color-navy-950: #020617;
+
+  --color-urgent-50: #fef2f2;
+  --color-urgent-500: #ef4444;
+  --color-urgent-600: #dc2626;
+  --color-urgent-700: #b91c1c;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+
+  --color-success-50: #f0fdf4;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Slightly darker than Tailwind's own shades, so small text and white-on-colour buttons reach a 4.5:1 contrast. */
+  --color-slate-500: #5a6b84;
+  --color-teal-600: #007a72;
+  --color-emerald-600: #007a55;
+  --color-amber-600: #b45309;
+
+  color-scheme: light;
+  --app-bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --fg: #0f1b2a;
+  --fg-muted: #475569;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --on-primary: #ffffff;
+  --focus: #0f766e;
+  --sidebar-bg: #0f2a43;
+  --sidebar-fg: #d6e2ee;
+  --sidebar-muted: #9db3c8;
+  --sidebar-hover: #173a5a;
+  --sidebar-active-bg: #1c4466;
+  --sidebar-active-fg: #ffffff;
+  --sidebar-line: #1c3a57;
+  --sidebar-accent: #5eead4;
+  --sidebar-badge-bg: #ffffff26;
+  --sidebar-badge-fg: #ffffff;
+  --danger: #b42318;
+  --danger-soft: #fee4e2;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+  --success: #047857;
+  --success-soft: #d1fae5;
+  --info: #1d4ed8;
+  --info-soft: #dbeafe;
+  --module-intake: #60a5fa;
+  --module-quotes: #fbbf24;
+  --module-fleet: #a5b4fc;
+  --module-care: #f9a8d4;
+  --module-control: #94a3b8;
+}
+
+[data-theme='ops-navy'] {
+  color-scheme: light;
+}
+
+[data-theme='clear-light'] {
+  color-scheme: light;
+  --app-bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --on-primary: #ffffff;
+  --focus: #0f766e;
+  --sidebar-bg: #ffffff;
+  --sidebar-fg: #1e293b;
+  --sidebar-muted: #475569;
+  --sidebar-hover: #f1f5f9;
+  --sidebar-active-bg: #e0f2f1;
+  --sidebar-active-fg: #0b5d56;
+  --sidebar-line: #e2e8f0;
+  --sidebar-accent: #0f766e;
+  --sidebar-badge-bg: #f1f5f9;
+  --sidebar-badge-fg: #1e293b;
+  --danger: #b42318;
+  --danger-soft: #fee4e2;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+  --success: #047857;
+  --success-soft: #d1fae5;
+  --info: #1d4ed8;
+  --info-soft: #dbeafe;
+  --module-intake: #1d4ed8;
+  --module-quotes: #b45309;
+  --module-fleet: #4338ca;
+  --module-care: #be185d;
+  --module-control: #475569;
+}
+
+[data-theme='graphite-dark'] {
+  /* On a dark background Tailwind's lighter shades read better. */
+  --color-slate-500: #62748e;
+  --color-teal-600: #009689;
+  --color-emerald-600: #009966;
+  --color-amber-600: #e17100;
+
+  color-scheme: dark;
+  --app-bg: #0f172a;
+  --surface: #182236;
+  --surface-hover: #1e2a3f;
+  --line: #2b3a52;
+  --line-strong: #6b7f99;
+  --fg: #e8eef6;
+  --fg-muted: #a3b1c2;
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --on-primary: #06231f;
+  --focus: #5eead4;
+  --sidebar-bg: #0b1220;
+  --sidebar-fg: #d5dee9;
+  --sidebar-muted: #93a4b8;
+  --sidebar-hover: #141e33;
+  --sidebar-active-bg: #1e2a3f;
+  --sidebar-active-fg: #ffffff;
+  --sidebar-line: #1b2638;
+  --sidebar-accent: #5eead4;
+  --sidebar-badge-bg: #ffffff26;
+  --sidebar-badge-fg: #ffffff;
+  --danger: #fda29b;
+  --danger-soft: #4a1d1a;
+  --warning: #fcd34d;
+  --warning-soft: #45300a;
+  --success: #6ee7b7;
+  --success-soft: #0b3b2b;
+  --info: #93c5fd;
+  --info-soft: #172e5a;
+}
+
+[data-theme='high-contrast'] {
+  color-scheme: light;
+  --app-bg: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f2f2f2;
+  --line: #000000;
+  --line-strong: #000000;
+  --fg: #000000;
+  --fg-muted: #333333;
+  --primary: #0047ab;
+  --primary-hover: #003a8c;
+  --on-primary: #ffffff;
+  --focus: #0047ab;
+  --sidebar-bg: #000000;
+  --sidebar-fg: #ffffff;
+  --sidebar-muted: #d0d0d0;
+  --sidebar-hover: #1a1a1a;
+  --sidebar-active-bg: #ffd400;
+  --sidebar-active-fg: #000000;
+  --sidebar-line: #ffffff;
+  --sidebar-accent: #000000;
+  --sidebar-badge-bg: #ffffff;
+  --sidebar-badge-fg: #000000;
+  --danger: #a40000;
+  --danger-soft: #ffe0e0;
+  --warning: #7a3e00;
+  --warning-soft: #fff0cc;
+  --success: #005a2b;
+  --success-soft: #d6f5e3;
+  --info: #0047ab;
+  --info-soft: #dce8ff;
+  --module-intake: #1d4ed8;
+  --module-quotes: #b45309;
+  --module-fleet: #4338ca;
+  --module-care: #be185d;
+  --module-control: #475569;
+
+  --color-teal-50: #eff6ff;
+  --color-teal-100: #dbeafe;
+  --color-teal-200: #bfdbfe;
+  --color-teal-300: #93c5fd;
+  --color-teal-400: #60a5fa;
+  --color-teal-500: #3b82f6;
+  --color-teal-600: #0047ab;
+  --color-teal-700: #003a8c;
+  --color-teal-800: #1e3a8a;
+  --color-teal-900: #1e3a8a;
+  --color-teal-950: #172554;
+}
+
+.dark {
+  --color-bg-base: #090d16;
+  --color-surface-card: #111827;
+  --color-surface-border: #1f2937;
+}
+
+@theme inline {
+  --color-app-bg: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-focus: var(--focus);
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active-bg: var(--sidebar-active-bg);
+  --color-sidebar-active-fg: var(--sidebar-active-fg);
+  --color-sidebar-line: var(--sidebar-line);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-badge: var(--sidebar-badge-bg);
+  --color-sidebar-badge-fg: var(--sidebar-badge-fg);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-module-intake: var(--module-intake);
+  --color-module-quotes: var(--module-quotes);
+  --color-module-fleet: var(--module-fleet);
+  --color-module-care: var(--module-care);
+  --color-module-control: var(--module-control);
+}

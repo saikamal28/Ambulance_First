@@ -1,0 +1,32 @@
+# One https address: the dashboards, and the API under /api. Caddy sets X-Forwarded-For itself and ignores what a
+# client sends, which the sign-in limit relies on. WebSockets (live bookings) need no extra setting.
+{$AF_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 12MB
+	}
+	@api path /api/* /health
+	handle @api {
+		reverse_proxy api:8000
+	}
+	handle {
+		root * /srv
+		header {
+			X-Content-Type-Options nosniff
+			X-Frame-Options DENY
+			Referrer-Policy no-referrer
+			Strict-Transport-Security "max-age=31536000"
+			-Server
+		}
+		@assets path /assets/*
+		handle @assets {
+			header Cache-Control "public, max-age=2592000, immutable"
+			file_server
+		}
+		handle {
+			header Cache-Control "no-cache"
+			try_files {path} /index.html
+			file_server
+		}
+	}
+}

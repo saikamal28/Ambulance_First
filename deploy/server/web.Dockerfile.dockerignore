@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.local
+apps/mobile
+backend
+deploy/server/backups
+deploy/server/import

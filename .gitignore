@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules
+dist/
+apps/dashboard/public/mobile/
+apps/mobile/build/
+apps/mobile/.dart_tool/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets: never commit
+.env
+.env.local
+*.local.js
+
+# Local Redis snapshots
+dump.rdb
+deploy/api.env

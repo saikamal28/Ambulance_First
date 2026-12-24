@@ -1,0 +1,24 @@
+{
+  "_note": "Canonical IDs shared by all five frontends. Each app used its own ID space before; 'aliases' records the old IDs so nothing breaks. In the backend phase this becomes the drivers / vehicles / providers tables.",
+  "city": "Hyderabad",
+  "drivers": [
+    { "id": "AF-DRV-049", "name": "Liam Scott", "phone": "+91 90000 00049", "driverAppSessionId": "liam", "vehicleId": "VEH-049", "crewName": "Sarah Jenkins (Paramedic)" },
+    { "id": "AF-DRV-072", "name": "Maya Patel", "phone": "+91 90000 00072", "driverAppSessionId": "maya", "vehicleId": "VEH-072", "crewName": "Noah Reed (Paramedic)" },
+    { "id": "AF-DRV-108", "name": "Arjun Rao", "phone": "+91 90000 00108", "driverAppSessionId": "arjun", "vehicleId": "VEH-108", "crewName": "Isha Menon (Paramedic)" }
+  ],
+  "vehicles": [
+    { "id": "VEH-049", "vehicleNumber": "DEMO-049", "name": "Ambulance Unit 4 (ALS)", "tier": "ALS", "baseLocation": "Banjara Hills", "baseCity": "Hyderabad", "hasOxygen": true, "hasVentilator": true, "hasCardiacMonitor": true },
+    { "id": "VEH-072", "vehicleNumber": "DEMO-072", "name": "Ambulance Unit 7 (BLS)", "tier": "BLS", "baseLocation": "Kondapur", "baseCity": "Hyderabad", "hasOxygen": true, "hasVentilator": false, "hasCardiacMonitor": false },
+    { "id": "VEH-108", "vehicleNumber": "DEMO-108", "name": "Ambulance Unit 2 (ALS)", "tier": "ALS", "baseLocation": "Secunderabad", "baseCity": "Hyderabad", "hasOxygen": true, "hasVentilator": true, "hasCardiacMonitor": true }
+  ],
+  "providers": [
+    { "id": "dr-arun-kumar-geriatric", "name": "Dr. Arun Kumar, MD", "group": "doctor", "category": "INDEPENDENT_DOCTOR", "area": "Madhapur", "phone": "+91 40 2345 6113", "aliases": { "providerApp": "prov-doc-01" } },
+    { "id": "nurse-sunita-mathew", "name": "Nurse Sunita Mathew, RN", "group": "nurse", "category": "INDEPENDENT_NURSE", "area": "Jubilee Hills", "phone": "+91 40 2345 6111", "aliases": { "providerApp": "prov-nurse-01" } },
+    { "id": "tech-suresh-phlebotomy", "name": "Suresh Naidu, MLT", "group": "lab", "category": "ORGANIZATION_CLINIC", "area": "Ameerpet", "phone": "+91 40 2345 6120", "aliases": { "providerApp": "prov-lab-01" } },
+    { "id": "attendant-ramesh-babu", "name": "Attendant Ramesh Babu, GDA", "group": "attendant", "category": "ORGANIZATION_CLINIC", "area": "Dilsukhnagar", "phone": "+91 40 2345 6118", "aliases": { "providerApp": "prov-att-01" } },
+    { "id": "dt-ananya-sen", "name": "Dt. Ananya Sen, RD", "group": "dietitian", "category": "ORGANIZATION_CLINIC", "area": "Somajiguda", "phone": "+91 40 2345 6119", "aliases": { "providerApp": "prov-diet-01" } },
+    { "id": "tech-venkat-equipment", "name": "Venkat Raman, BME", "group": "equipment", "category": "ORGANIZATION_CLINIC", "area": "Sanath Nagar", "phone": "+91 40 2345 6121", "aliases": { "providerApp": "prov-eq-01" } },
+    { "id": "revive-physio", "name": "Revive Physio & Rehab Centre", "group": "rehabilitation", "category": "REHAB_CENTRE", "area": "Banjara Hills", "phone": "+91 40 0000 0101", "aliases": { "providerApp": "prov-rehab-01" } },
+    { "id": "af-provider-network", "name": "Ambulance First Provider Network", "group": "operations", "category": "ORGANIZATION_CLINIC", "area": "All Hyderabad hubs", "phone": "+91 40 0000 0100", "aliases": { "providerApp": "prov-staff-01" } }
+  ]
+}

@@ -1,0 +1,775 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "af.booking/v1",
+  "title": "Ambulance First booking (canonical contract)",
+  "description": "One booking resource shared by Customer, Driver, Provider, Operations and Admin. Twins: apps/mobile/lib/shared/af_contract.dart and apps/dashboard/src/shared/afContract.ts. Timestamps are ISO-8601 UTC; money is whole INR.",
+  "type": "object",
+  "required": [
+    "id",
+    "reference",
+    "serviceLine",
+    "serviceType",
+    "status",
+    "requestedTier",
+    "priority",
+    "isUrgent",
+    "intakeSource",
+    "customer",
+    "patient",
+    "pickup",
+    "support",
+    "events",
+    "createdAt",
+    "updatedAt",
+    "revision"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^AF-\\d{4}-\\d{5,6}$",
+      "description": "The one reference every app shows."
+    },
+    "serviceLine": {
+      "enum": [
+        "TRANSPORT",
+        "HOME_CARE",
+        "REHABILITATION"
+      ]
+    },
+    "serviceType": {
+      "enum": [
+        "ROAD",
+        "AIR",
+        "TRAIN",
+        "PEDIATRIC",
+        "MORTUARY",
+        "HOME_CARE",
+        "REHABILITATION"
+      ]
+    },
+    "status": {
+      "enum": [
+        "NEW",
+        "CUSTOMER_CARE_CONTACT_PENDING",
+        "CUSTOMER_CARE_CONTACTED",
+        "VERIFICATION_PENDING",
+        "READY_FOR_QUOTE",
+        "QUOTE_DRAFT",
+        "QUOTE_SENT",
+        "CUSTOMER_ACCEPTED",
+        "CUSTOMER_REJECTED",
+        "EXPIRED",
+        "ALLOCATION_PENDING",
+        "ALLOCATED",
+        "DRIVER_ASSIGNED",
+        "EN_ROUTE_PICKUP",
+        "PATIENT_ON_BOARD",
+        "ARRIVED_DESTINATION",
+        "COMPLETED",
+        "CANCELLED",
+        "ESCALATED",
+        "CARE_COORDINATION_PENDING",
+        "CARE_OFFERED",
+        "CARE_SCHEDULED",
+        "CARE_VISIT_IN_PROGRESS",
+        "CARE_COMPLETED",
+        "CARE_EXCEPTION"
+      ]
+    },
+    "requestedTier": {
+      "enum": [
+        "BLS",
+        "ALS",
+        "ICU",
+        "NEONATAL",
+        "UNSURE"
+      ]
+    },
+    "confirmedTier": {
+      "enum": [
+        "BASIC",
+        "BLS",
+        "ALS",
+        "ICU",
+        "VENTILATOR",
+        "NEONATAL"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "isUrgent": {
+      "type": "boolean"
+    },
+    "scheduledAt": {
+      "type": "string"
+    },
+    "intakeSource": {
+      "enum": [
+        "CUSTOMER_APP",
+        "PHONE_CALL",
+        "CHAT",
+        "HOSPITAL_PORTAL",
+        "TELEPHONE_INTAKE"
+      ]
+    },
+    "customer": {
+      "type": "object",
+      "required": [
+        "name",
+        "phone"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "relationship": {
+          "type": "string"
+        }
+      }
+    },
+    "caller": {
+      "type": "object",
+      "required": [
+        "name",
+        "phone"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "relationship": {
+          "type": "string"
+        }
+      }
+    },
+    "patient": {
+      "type": "object",
+      "required": [
+        "name",
+        "age",
+        "gender"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gender": {
+          "enum": [
+            "Male",
+            "Female",
+            "Other"
+          ]
+        },
+        "relationshipToCustomer": {
+          "type": "string"
+        },
+        "conditionSummary": {
+          "type": "string"
+        },
+        "mobility": {
+          "enum": [
+            "Walking",
+            "Wheelchair",
+            "Bedridden",
+            "Stretcher Required",
+            "UNKNOWN"
+          ]
+        },
+        "consciousState": {
+          "enum": [
+            "Alert",
+            "Drowsy",
+            "Unconscious",
+            "Unknown"
+          ]
+        },
+        "breathingDifficulty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "pickup": {
+      "type": "object",
+      "required": [
+        "address",
+        "city"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "pincode": {
+          "type": "string"
+        },
+        "landmark": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "contactPhone": {
+          "type": "string"
+        }
+      }
+    },
+    "destination": {
+      "type": "object",
+      "required": [
+        "address",
+        "city"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "pincode": {
+          "type": "string"
+        },
+        "landmark": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "contactPhone": {
+          "type": "string"
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "description": "Server-owned: road distance and drive time from pickup to destination, worked out from their coordinates when the booking is saved.",
+      "required": [
+        "distanceKm"
+      ],
+      "properties": {
+        "distanceKm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "enum": [
+            "GOOGLE",
+            "OSRM",
+            "STRAIGHT_LINE"
+          ]
+        },
+        "computedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "support": {
+      "type": "object",
+      "properties": {
+        "oxygenRequired": {
+          "type": "boolean"
+        },
+        "oxygenMethod": {
+          "enum": [
+            "NASAL",
+            "MASK",
+            "UNSURE"
+          ]
+        },
+        "ventilatorRequired": {
+          "type": "boolean"
+        },
+        "doctorRequired": {
+          "type": "boolean"
+        },
+        "paramedicRequired": {
+          "type": "boolean"
+        }
+      }
+    },
+    "care": {
+      "type": "object",
+      "required": [
+        "category",
+        "serviceName",
+        "routing",
+        "providerResponse"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "HOME_SERVICE",
+            "REHABILITATION"
+          ]
+        },
+        "serviceName": {
+          "type": "string"
+        },
+        "routing": {
+          "enum": [
+            "PROVIDER_POOL",
+            "CUSTOMER_SELECTED",
+            "CENTRE_DIRECT"
+          ]
+        },
+        "providerGroup": {
+          "enum": [
+            "doctor",
+            "nurse",
+            "lab",
+            "attendant",
+            "dietitian",
+            "equipment",
+            "rehabilitation",
+            "operations"
+          ]
+        },
+        "providerId": {
+          "type": "string"
+        },
+        "providerName": {
+          "type": "string"
+        },
+        "rehabCentreId": {
+          "type": "string"
+        },
+        "rehabCentreName": {
+          "type": "string"
+        },
+        "visitDate": {
+          "type": "string"
+        },
+        "visitSlot": {
+          "type": "string"
+        },
+        "visitHours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "consent": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_REQUESTED",
+                "REQUESTED",
+                "GRANTED",
+                "DECLINED"
+              ]
+            },
+            "version": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "recordedAt": {
+              "type": "string"
+            }
+          }
+        },
+        "providerResponse": {
+          "enum": [
+            "PENDING",
+            "ACCEPTED",
+            "DECLINED"
+          ]
+        },
+        "providerResponseAt": {
+          "type": "string"
+        },
+        "providerDeclineReason": {
+          "type": "string"
+        },
+        "customerVisibleSummary": {
+          "type": "string"
+        },
+        "fee": {
+          "type": "integer"
+        },
+        "clinicianId": {
+          "type": "string"
+        },
+        "clinicianName": {
+          "type": "string"
+        },
+        "clinicianType": {
+          "type": "string"
+        },
+        "clinicianQualification": {
+          "type": "string"
+        }
+      }
+    },
+    "quote": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "status",
+        "tier",
+        "subtotal",
+        "taxPercent",
+        "taxAmount",
+        "total",
+        "validUntil"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "DRAFT",
+            "SENT",
+            "ACCEPTED",
+            "REJECTED",
+            "EXPIRED",
+            "SUPERSEDED",
+            "WITHDRAWN"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "BASIC",
+            "BLS",
+            "ALS",
+            "ICU",
+            "VENTILATOR",
+            "NEONATAL"
+          ]
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "baseFare": {
+          "type": "integer"
+        },
+        "distanceFare": {
+          "type": "integer"
+        },
+        "equipmentFare": {
+          "type": "integer"
+        },
+        "subtotal": {
+          "type": "integer"
+        },
+        "taxPercent": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "currency": {
+          "const": "INR"
+        },
+        "validUntil": {
+          "type": "string"
+        },
+        "sentAt": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "ACCEPTED",
+            "REJECTED"
+          ]
+        },
+        "decisionAt": {
+          "type": "string"
+        },
+        "rejectionReason": {
+          "type": "string"
+        }
+      }
+    },
+    "allocation": {
+      "type": "object",
+      "required": [
+        "id",
+        "vehicleId",
+        "vehicleNumber",
+        "tier",
+        "driverId",
+        "driverName",
+        "allocatedAt",
+        "allocatedBy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "vehicleId": {
+          "type": "string"
+        },
+        "vehicleNumber": {
+          "type": "string"
+        },
+        "vehicleName": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "BASIC",
+            "BLS",
+            "ALS",
+            "ICU",
+            "VENTILATOR",
+            "NEONATAL"
+          ]
+        },
+        "driverId": {
+          "type": "string",
+          "description": "Directory driver id, e.g. AF-DRV-049"
+        },
+        "driverName": {
+          "type": "string"
+        },
+        "driverPhone": {
+          "type": "string"
+        },
+        "crewName": {
+          "type": "string"
+        },
+        "allocatedAt": {
+          "type": "string"
+        },
+        "allocatedBy": {
+          "type": "string"
+        },
+        "driverResponse": {
+          "enum": [
+            "ACCEPTED",
+            "DECLINED"
+          ]
+        },
+        "driverResponseAt": {
+          "type": "string"
+        },
+        "driverRating": {
+          "type": "number"
+        },
+        "driverRatingCount": {
+          "type": "integer"
+        },
+        "driverCompletedTrips": {
+          "type": "integer"
+        }
+      }
+    },
+    "trip": {
+      "type": "object",
+      "required": [
+        "stage"
+      ],
+      "properties": {
+        "stage": {
+          "enum": [
+            "DISPATCHED",
+            "EN_ROUTE_PICKUP",
+            "AT_PICKUP",
+            "PATIENT_ON_BOARD",
+            "IN_TRANSIT",
+            "ARRIVED_DESTINATION",
+            "HANDOVER_COMPLETE"
+          ]
+        },
+        "etaMinutes": {
+          "type": "integer"
+        },
+        "lastLocation": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            },
+            "observedAt": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "DEVICE",
+                "SIMULATED"
+              ]
+            }
+          }
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "description": "Customer's rating of the driver after a COMPLETED ambulance trip. One per booking; written once by the customer (API: POST /bookings/{id}/review).",
+      "type": "object",
+      "required": [
+        "rating",
+        "createdAt"
+      ],
+      "properties": {
+        "rating": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ON_TIME",
+              "SAFE_DRIVING",
+              "CARING_CREW",
+              "CLEAN_AMBULANCE",
+              "GOOD_COMMUNICATION",
+              "KNEW_THE_ROUTE",
+              "LATE",
+              "ROUGH_DRIVING",
+              "RUDE_OR_UNHELPFUL",
+              "UNCLEAN_AMBULANCE",
+              "POOR_COMMUNICATION"
+            ]
+          }
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Set by Operations for an abusive review; hidden reviews are not shown to the driver or counted."
+        }
+      }
+    },
+    "cancellationReason": {
+      "type": "string"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "type",
+          "actorRole"
+        ],
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "actorRole": {
+            "enum": [
+              "CUSTOMER",
+              "DRIVER",
+              "PROVIDER",
+              "OPERATOR",
+              "SUPERVISOR",
+              "ADMIN",
+              "SYSTEM"
+            ]
+          },
+          "actorId": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer",
+      "description": "Incremented on every write; use for optimistic locking in the backend."
+    }
+  }
+}

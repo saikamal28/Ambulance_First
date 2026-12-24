@@ -1,0 +1,6 @@
+Merged source archives:
+- Ambulance_First_Unified_Role_Based_App_FIXED (2).zip (Driver + Service Provider)
+- customer.zip (Customer)
+
+New root role entry: lib/main.dart
+Customer wrapper: lib/customer_role/customer_role_app.dart

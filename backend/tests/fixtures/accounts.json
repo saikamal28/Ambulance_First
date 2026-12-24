@@ -1,0 +1,25 @@
+{
+  "_note": "Phase-1 demo accounts only. Every surface reads this list. In the backend phase these move to the auth service; the role must then come from the server token, never from the client.",
+  "accounts": [
+    { "email": "customer@ambulancefirst.com", "password": "User@123", "surface": "mobile", "role": "CUSTOMER", "subjectId": "CUS-1001", "name": "Ashok Kumar", "phone": "+91 98765 43210" },
+
+    { "email": "driver@ambulancefirst.com", "password": "Driver@123", "surface": "mobile", "role": "DRIVER", "subjectId": "AF-DRV-049", "name": "Liam Scott" },
+    { "email": "maya.driver@ambulancefirst.com", "password": "Driver@123", "surface": "mobile", "role": "DRIVER", "subjectId": "AF-DRV-072", "name": "Maya Patel" },
+    { "email": "arjun.driver@ambulancefirst.com", "password": "Driver@123", "surface": "mobile", "role": "DRIVER", "subjectId": "AF-DRV-108", "name": "Arjun Rao" },
+
+    { "email": "provider@ambulancefirst.com", "password": "Provider@123", "surface": "mobile", "role": "PROVIDER", "providerRole": "doctor", "subjectId": "dr-arun-kumar-geriatric", "name": "Dr. Arun Kumar, MD" },
+    { "email": "nurse@ambulancefirst.com", "password": "Provider@123", "surface": "mobile", "role": "PROVIDER", "providerRole": "nurse", "subjectId": "nurse-sunita-mathew", "name": "Nurse Sunita Mathew, RN" },
+    { "email": "lab@ambulancefirst.com", "password": "Provider@123", "surface": "mobile", "role": "PROVIDER", "providerRole": "lab", "subjectId": "tech-suresh-phlebotomy", "name": "Suresh Naidu, MLT" },
+    { "email": "attendant@ambulancefirst.com", "password": "Provider@123", "surface": "mobile", "role": "PROVIDER", "providerRole": "attendant", "subjectId": "attendant-ramesh-babu", "name": "Attendant Ramesh Babu, GDA" },
+    { "email": "dietitian@ambulancefirst.com", "password": "Provider@123", "surface": "mobile", "role": "PROVIDER", "providerRole": "dietitian", "subjectId": "dt-ananya-sen", "name": "Dt. Ananya Sen, RD" },
+    { "email": "equipment@ambulancefirst.com", "password": "Provider@123", "surface": "mobile", "role": "PROVIDER", "providerRole": "equipment", "subjectId": "tech-venkat-equipment", "name": "Venkat Raman, BME" },
+    { "email": "rehab@ambulancefirst.com", "password": "Provider@123", "surface": "mobile", "role": "PROVIDER", "providerRole": "rehab", "subjectId": "revive-physio", "name": "Revive Physio & Rehab Centre" },
+    { "email": "provider.ops@ambulancefirst.com", "password": "Provider@123", "surface": "mobile", "role": "PROVIDER", "providerRole": "orgStaff", "subjectId": "af-provider-network", "name": "Rajesh Verma" },
+
+    { "email": "ops@ambulancefirst.com", "password": "Ops@123", "surface": "dashboard", "role": "OPERATOR", "subjectId": "demo-ops-agent", "username": "ops.agent", "name": "Priya Sharma" },
+    { "email": "lahari@ambulancefirst.com", "password": "Ops@123", "surface": "dashboard", "role": "OPERATOR", "subjectId": "demo-lahari", "username": "lahari", "name": "Lahari" },
+    { "email": "supervisor@ambulancefirst.com", "password": "Ops@123", "surface": "dashboard", "role": "SUPERVISOR", "subjectId": "demo-supervisor", "username": "supervisor", "name": "Imran Khan" },
+    { "email": "admin@ambulancefirst.com", "password": "Admin@123", "surface": "dashboard", "role": "ADMIN", "adminRole": "Administrator", "subjectId": "demo-admin", "username": "admin", "name": "Meera Nair" },
+    { "email": "registrar@ambulancefirst.com", "password": "Admin@123", "surface": "dashboard", "role": "ADMIN", "adminRole": "Registrar", "subjectId": "ADM-0903", "username": "registrar", "name": "Priya Menon" }
+  ]
+}

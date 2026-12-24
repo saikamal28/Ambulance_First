@@ -1,0 +1,62 @@
+# Everything on one Linux server: dashboards + API + PostgreSQL + Redis + automatic HTTPS + daily backups.
+# Do not start this by hand the first time: run ./setup.sh (see README.md), which writes .env and api.env.
+name: ambulance-first
+x-common: &common
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+services:
+  db:                                   # not reachable from the internet: no published port
+    <<: *common
+    image: postgres:18-alpine           # 18 to match the DB team's dump
+    environment: { POSTGRES_DB: ambulance_first, POSTGRES_PASSWORD: "${PG_PASSWORD:?run ./setup.sh}" }
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "jit=off"]
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "ambulance_first"], interval: 5s, retries: 20 }
+  redis:
+    <<: *common
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "volatile-lru"]
+    volumes: ["redisdata:/data"]
+  api:
+    <<: *common
+    build: ../../backend
+    env_file: api.env
+    environment:
+      AF_DATABASE_URL: "postgresql+asyncpg://af_backend:${AF_DB_PASSWORD:?run ./setup.sh}@db:5432/ambulance_first?ssl=disable"
+      AF_DB_POOL_SIZE: "5"
+      AF_REDIS_URL: redis://redis:6379/0
+      WEB_CONCURRENCY: "2"
+      AF_ENVIRONMENT: production        # refuses to start with unsafe settings
+      AF_API_DOCS: "false"
+      AF_CORS_ALLOW_LOCALHOST: "false"
+      AF_STORAGE_DIR: /app/storage
+      AF_DASHBOARD_URL: "https://${AF_DOMAIN:?run ./setup.sh}"
+    volumes: ["uploads:/app/storage"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+  web:                                  # the only service open to the internet
+    <<: *common
+    build: { context: ../.., dockerfile: deploy/server/web.Dockerfile }
+    environment: { AF_DOMAIN: "${AF_DOMAIN}" }
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes: ["caddydata:/data"]        # keeps the HTTPS certificate
+    depends_on: [api]
+  backup:                               # one database copy a day in ./backups, 14 days kept
+    <<: *common
+    image: postgres:18-alpine
+    environment: { PGPASSWORD: "${PG_PASSWORD}" }
+    volumes: ["./backups:/backups", "uploads:/uploads:ro"]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        umask 077
+        while true; do
+          f=/backups/db-$$(date +%F-%H%M).dump
+          if pg_dump -h db -U postgres -Fc ambulance_first > $$f.part; then
+            mv $$f.part $$f; echo "saved $$f"
+          else rm -f $$f.part; echo "BACKUP FAILED"; fi
+          tar -czf /backups/uploads-latest.tgz -C /uploads .
+          find /backups -name 'db-*.dump' -mtime +14 -delete
+          sleep 86400
+        done
+    depends_on: { db: { condition: service_healthy } }
+volumes: { pgdata: , redisdata: , uploads: , caddydata: }

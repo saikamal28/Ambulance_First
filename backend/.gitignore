@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# uploaded verification documents (private)
+storage/
+# Firebase service-account keys
+*service-account*.json
+firebase-adminsdk*.json
